@@ -1,15 +1,16 @@
 # FlowerShopBlooms
 
-A small MariaDB database project for a flower shop. It models inventory, suppliers, customers, employees, orders, product categories, and events, with sample data and SQL exercises.
+A MariaDB database project for managing a flower shop. It models suppliers, flowers, categories, employees, customers, orders, and events, with sample data and SQL examples.
 
 ## What this project demonstrates
 
-- A 12-table relational schema with primary keys, foreign keys, constraints, and indexes
-- Flower subtypes represented by `YEARROUND` and `SEASONAL` tables
-- Many-to-many relationships represented by `FLOWER_ORDER`, `FLOWER_CATEGORY`, and `SUPPLIER_EVENT`
-- Example SQL using joins, aggregation, views, subqueries, and `UNION`
+- A 12-table relational schema with primary and foreign keys
+- Constraints, cascading relationships, and indexes
+- Disjoint flower subtypes: `YEARROUND` and `SEASONAL`
+- Many-to-many relationships through associative tables
+- SQL joins, views, aggregation, subqueries, `UNION`, and data-changing operations
 
-This is an educational SQL project, not a production-ready application or database deployment.
+This is an educational SQL project, not a production application.
 
 ## Tech stack
 
@@ -20,60 +21,83 @@ This is an educational SQL project, not a production-ready application or databa
 
 | Path | Purpose |
 | --- | --- |
-| `schema.sql` | Creates the `FlowerShopBlooms` database, tables, constraints, and indexes |
-| `data.sql` | Inserts the sample records |
-| `queries.sql` | SQL examples and exercises; includes both read and write operations |
+| `schema.sql` | Creates a fresh database, tables, constraints, and indexes |
+| `data.sql` | Loads fictional sample records |
+| `queries.sql` | Read-only reporting queries and documented mutation examples |
+| `tests.sql` | Basic schema and data validation checks |
 | `assets/er_diagram.png` | Entity-relationship diagram |
+
+## ER diagram
+
+![FlowerShopBlooms ER diagram](assets/er_diagram.png)
+
+The diagram separates flowers into year-round and seasonal subtypes. Associative tables link flowers to categories and orders, and suppliers to events.
 
 ## Requirements
 
-Install MariaDB Server and the MariaDB command-line client. These instructions assume the `mysql` client is available in your terminal and that your database account can create a database and tables.
+- MariaDB Server
+- MariaDB or MySQL command-line client
+- An account permitted to create and drop databases
 
-## Set up a fresh database
+## Fresh setup
 
-From the repository directory, run the schema and sample-data scripts in order:
+> **Warning:** `schema.sql` drops `FlowerShopBlooms` if it already exists. Run it only against an environment where the database is safe to replace.
+
+Clone the project and run the scripts from the repository directory:
 
 ```bash
+git clone https://github.com/nanopiano/FlowerShopBlooms.git
+cd FlowerShopBlooms
+
 mysql -u root -p < schema.sql
 mysql -u root -p < data.sql
+mysql -u root -p FlowerShopBlooms < tests.sql
 ```
 
-Enter your MariaDB password when prompted. `schema.sql` creates the `FlowerShopBlooms` database; `data.sql` selects that database and loads the sample rows.
-
-To check that the tables were created, connect and list them:
+Verify the setup:
 
 ```bash
 mysql -u root -p FlowerShopBlooms -e "SHOW TABLES;"
+mysql -u root -p FlowerShopBlooms -e "SELECT COUNT(*) AS flower_count FROM FLOWER;"
 ```
 
-## Running the SQL examples
+## Running SQL examples
 
-**Use a disposable copy of the database before running `queries.sql`.** It contains schema and data changes, including `CREATE VIEW`, `DELETE`, `ALTER TABLE`, `UPDATE`, and `CREATE INDEX`. It is not a read-only query file, and parts of it are not designed to be run repeatedly without resetting the database.
-
-The script can be run with:
+Run the reporting examples from `queries.sql` only after setup:
 
 ```bash
-mysql -u root -p < queries.sql
+mysql -u root -p FlowerShopBlooms < queries.sql
 ```
 
-Review the script first and run only the statements you intend to use. To start over, remove the sample database and repeat setup. **This permanently deletes the database and all its data:**
+The file separates read-only reports from mutation examples. Mutation examples are disabled by default. To run them, review and remove the `-- EXAMPLE:` delimiters for the statements you intend to execute.
+
+## Resetting the database
 
 ```bash
-mysql -u root -p -e "DROP DATABASE FlowerShopBlooms;"
 mysql -u root -p < schema.sql
 mysql -u root -p < data.sql
 ```
 
-## Design notes
+This destroys and recreates the entire `FlowerShopBlooms` database.
 
-The ER diagram shows flowers connected to suppliers and categories, with order line items linking flowers to customer orders. `YEARROUND` and `SEASONAL` store subtype-specific details for flowers. The associative tables represent relationships where either side can be related to multiple records.
+## Validation
+
+`tests.sql` checks the following when run:
+
+- All 12 expected tables exist
+- All 10 flowers have exactly one subtype record
+- Referential integrity rejects unknown flower and order references
+- Negative flower quantities are rejected
+- Cascade deletion removes flower line items
+- The sample data totals and rose category are present
+
+Constraint tests intentionally rely on SQL statement failures; run the script in a development database only.
 
 ## Limitations
 
-- The repository contains SQL scripts and sample data, not an application or API.
-- The sample data is for demonstration and should not be treated as real customer information.
-- `queries.sql` mixes reporting examples with database mutations; it should be split into read-only reports and separate exercises in a future cleanup.
-- The project does not include automated tests or a documented production deployment process.
+- This project is a schema and SQL exercise, not an application or API.
+- The sample records are fictional and are for demonstration only.
+- It does not include a production deployment or automated CI workflow.
 
 ## License
 

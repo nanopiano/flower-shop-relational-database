@@ -1,31 +1,29 @@
 -- ============================================
 -- FlowerShopBlooms Sample Data
 -- data.sql
+-- All names and contact details are fictional.
 -- ============================================
 
 USE FlowerShopBlooms;
 
--- SUPPLIER
 INSERT INTO SUPPLIER (SupplierID, SupplierName, ContactPersonID, Phone, Email, Address)
 VALUES
-(101, 'Green Oasis', 1, 971502223344, 'sales@greenoasis.ae', 'Sharjah, UAE'),
-(102, 'Petal Roots', 2, 971509998877, 'contact@petalroots.com', 'Riyadh, Saudi Arabia');
+(101, 'Green Oasis', 1, '+971-500-000001', 'sales@example.com', 'Sharjah, UAE'),
+(102, 'Petal Roots', 2, '+971-500-000002', 'contact@example.com', 'Riyadh, Saudi Arabia');
 
--- FLOWER
 INSERT INTO FLOWER (FlowerID, FlowerName, FlowerDescription, Color, Price, SupplierID, FlowerType)
 VALUES
 (201, 'Rose', 'Long stem red rose', 'Red', 8.50, 101, 'Y'),
 (202, 'Lily', 'White oriental lily', 'White', 12.25, 101, 'Y'),
-(203, 'Tulip', 'Purple tulip imported from Holland', 'Purple', 9.75, 102, 'S'),
+(203, 'Tulip', 'Purple tulip', 'Purple', 9.75, 102, 'S'),
 (204, 'Orchid', 'Pink phalaenopsis orchid', 'Pink', 15.00, 102, 'Y'),
 (205, 'Rose', 'Short stem white rose', 'White', 6.00, 101, 'S'),
-(206, 'Tulip', 'Yellow tulip from Turkey', 'Yellow', 8.95, 101, 'S'),
+(206, 'Tulip', 'Yellow tulip', 'Yellow', 8.95, 101, 'S'),
 (207, 'Sunflower', 'Bright yellow sunflower', 'Yellow', 7.50, 102, 'S'),
 (208, 'Rose', 'Pink garden rose', 'Pink', 10.00, 101, 'S'),
 (209, 'Hydrangea', 'Blue hydrangea bloom', 'Blue', 13.45, 102, 'S'),
 (210, 'Orchid', 'Mini white orchid', 'White', 14.00, 101, 'Y');
 
--- YEARROUND
 INSERT INTO YEARROUND (FlowerID, GreenhouseType, ClimateControl)
 VALUES
 (201, 'Indoor', 'Yes'),
@@ -33,7 +31,6 @@ VALUES
 (204, 'Indoor', 'Yes'),
 (210, 'Indoor', 'Yes');
 
--- SEASONAL
 INSERT INTO SEASONAL (FlowerID, Season, BloomStart, BloomEnd)
 VALUES
 (203, 'Spring', '2025-03-01', '2025-05-30'),
@@ -43,7 +40,6 @@ VALUES
 (208, 'Spring', '2025-03-01', '2025-06-15'),
 (209, 'Fall', '2025-09-01', '2025-11-15');
 
--- CATEGORY
 INSERT INTO CATEGORY (CategoryID, CategoryName, CategoryDescription)
 VALUES
 (1, 'Wedding', 'Arrangements for weddings and receptions'),
@@ -55,46 +51,33 @@ VALUES
 (7, 'Anniversary', 'Elegant floral gifts for anniversaries'),
 (8, 'Graduation', 'Flowers for grads and success');
 
--- EMPLOYEE
 INSERT INTO EMPLOYEE (EmployeeID, FirstName, LastName, Position, HireDate, Phone)
 VALUES
-(301, 'Ahmad', 'Khaled', 'Florist', '2023-07-15', 971501234567),
-(302, 'Julia', 'Nasr', 'Manager', '2022-04-01', 971505556677),
-(303, 'Najm', 'Hussein', 'Delivery', '2023-12-01', 971508889999),
-(304, 'Lara', 'Salem', 'Florist', '2024-01-18', 971507777111);
+(301, 'Alex', 'Green', 'Florist', '2023-07-15', '+971-500-000101'),
+(302, 'Jamie', 'Rose', 'Manager', '2022-04-01', '+971-500-000102'),
+(303, 'Taylor', 'Bloom', 'Delivery', '2023-12-01', '+971-500-000103'),
+(304, 'Morgan', 'Leaf', 'Florist', '2024-01-18', '+971-500-000104');
 
--- FLOWER_CATEGORY
 INSERT INTO FLOWER_CATEGORY (FlowerID, CategoryID)
 VALUES
-(201, 6),
-(202, 1),
-(203, 2),
-(204, 4),
-(205, 7),
-(206, 2),
-(207, 3),
-(208, 6),
-(209, 3),
-(210, 1);
+(201, 6), (202, 1), (203, 2), (204, 4), (205, 7),
+(206, 2), (207, 3), (208, 6), (209, 3), (210, 1);
 
--- CUSTOMER
 INSERT INTO CUSTOMER (CustomerID, FirstName, LastName, Email, Phone, Address, EmployeeID)
 VALUES
-(401, 'Juman', 'Hassan', 'juman.hassan@gmail.com', 971501119999, 'Dubai Marina', 301),
-(402, 'Qusai', 'Sami', 'qusai.sami@outlook.com', 971507777222, 'Al Ain', 302),
-(403, 'Dareen', 'Yousef', 'dareen.yousef@live.com', 971504448888, 'Amman, Jordan', 303),
-(404, 'Roaa', 'Fayez', 'roaa.fayez@mail.com', 971505550000, 'Sharjah', 301),
-(405, 'Dayan', 'Majed', 'dayan.majed@mail.com', 971506660000, 'Riyadh', NULL);
+(401, 'Casey', 'Brown', 'casey.brown@example.com', '+971-500-001401', 'Dubai Marina', 301),
+(402, 'Jordan', 'Blue', 'jordan.blue@example.com', '+971-500-001402', 'Al Ain', 302),
+(403, 'Robin', 'Green', 'robin.green@example.com', '+971-500-001403', 'Amman, Jordan', 303),
+(404, 'Rowan', 'Gray', 'rowan.gray@example.com', '+971-500-001404', 'Sharjah', 301),
+(405, 'Sam', 'Black', 'sam.black@example.com', '+971-500-001405', 'Riyadh', NULL);
 
--- EVENT
 INSERT INTO EVENT (EventID, EventName, EventDate, Location, EventTheme)
 VALUES
-(501, 'Julia & Jamel Wedding', '2025-05-22', 'Palm Jumeirah', 'Elegant Romantic'),
-(502, 'Dareen Graduation', '2025-06-01', 'Zayed University', 'Success & Growth'),
-(503, 'Amar Birthday Bash', '2025-07-15', 'JBR', 'Colorful Chaos'),
-(504, 'Najm Proposal', '2025-08-05', 'Burj Khalifa', 'Red & Gold Romance');
+(501, 'Spring Wedding', '2025-05-22', 'Palm Jumeirah', 'Elegant Romantic'),
+(502, 'Graduation Celebration', '2025-06-01', 'Zayed University', 'Success & Growth'),
+(503, 'Birthday Celebration', '2025-07-15', 'JBR', 'Colorful Chaos'),
+(504, 'Proposal Dinner', '2025-08-05', 'Burj Khalifa', 'Red & Gold Romance');
 
--- ORDER
 INSERT INTO `ORDER` (OrderID, OrderDate, Status, TotalAmount, CustomerID, EmployeeID, EventID)
 VALUES
 (601, '2025-04-18', 'Completed', 75.25, 401, 301, 501),
@@ -103,7 +86,6 @@ VALUES
 (604, '2025-04-21', 'Completed', 65.00, 404, 301, 503),
 (605, '2025-04-22', 'Pending', 38.50, 405, 304, 504);
 
--- FLOWER_ORDER
 INSERT INTO FLOWER_ORDER (FlowerID, OrderID, Quantity, UnitPrice)
 VALUES
 (201, 601, 5, 8.50),
@@ -115,7 +97,6 @@ VALUES
 (201, 605, 2, 8.50),
 (204, 605, 1, 15.00);
 
--- SUPPLIER_EVENT
 INSERT INTO SUPPLIER_EVENT (SupplierID, EventID, SuppliedDate)
 VALUES
 (101, 501, '2025-05-20'),
