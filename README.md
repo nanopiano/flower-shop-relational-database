@@ -1,69 +1,80 @@
-# FlowerShopBlooms Database System
+# FlowerShopBlooms
 
-A fully normalized relational database system built to manage the end-to-end 
-operations of a flower shop — from inventory and supplier chains to customer 
-orders and event logistics.
+A small MariaDB database project for a flower shop. It models inventory, suppliers, customers, employees, orders, product categories, and events, with sample data and SQL exercises.
 
-This project walks through the complete Database Development Lifecycle: 
-conceptual modeling, logical design, normalization, physical implementation, 
-and query optimization.
+## What this project demonstrates
 
-## Tech Stack
+- A 12-table relational schema with primary keys, foreign keys, constraints, and indexes
+- Flower subtypes represented by `YEARROUND` and `SEASONAL` tables
+- Many-to-many relationships represented by `FLOWER_ORDER`, `FLOWER_CATEGORY`, and `SUPPLIER_EVENT`
+- Example SQL using joins, aggregation, views, subqueries, and `UNION`
 
-- **Database:** MariaDB
-- **Language:** SQL
+This is an educational SQL project, not a production-ready application or database deployment.
 
-## Why This Project Matters
+## Tech stack
 
-Understanding how data is structured, stored, and queried is foundational to 
-cybersecurity. Poorly designed databases are a direct attack surface — 
-vulnerable to SQL injection, privilege escalation, and data leakage. 
-This project builds the ground-level fluency that informs how I approach 
-database security in my work.
+- MariaDB
+- SQL
 
-## ER Diagram
+## Repository contents
 
-![ER Diagram](assets/er_diagram.png)
+| Path | Purpose |
+| --- | --- |
+| `schema.sql` | Creates the `FlowerShopBlooms` database, tables, constraints, and indexes |
+| `data.sql` | Inserts the sample records |
+| `queries.sql` | SQL examples and exercises; includes both read and write operations |
+| `assets/er_diagram.png` | Entity-relationship diagram |
 
-## Database Design Highlights
+## Requirements
 
-- 12 tables normalized to 3NF with no transitive or partial dependencies
-- Disjoint inheritance modeled between YEARROUND and SEASONAL flower types
-- Associative entities handle M:N relationships cleanly (FLOWER_ORDER, 
-  FLOWER_CATEGORY, SUPPLIER_EVENT)
-- Referential integrity enforced via cascading foreign keys across all tables
-- Indexes added on high-frequency join and filter columns for query performance
+Install MariaDB Server and the MariaDB command-line client. These instructions assume the `mysql` client is available in your terminal and that your database account can create a database and tables.
 
-## File Structure
+## Set up a fresh database
 
-| File | Description |
-|------|-------------|
-| `schema.sql` | Full DDL — table creation, constraints, indexes |
-| `data.sql` | Sample data across all 12 entities |
-| `queries.sql` | 3 composed queries using views, unions, subqueries, and aggregates |
+From the repository directory, run the schema and sample-data scripts in order:
 
-## Security Considerations
+```bash
+mysql -u root -p < schema.sql
+mysql -u root -p < data.sql
+```
 
-- CHECK constraints limit input ranges and valid enum values
-- Cascading deletes prevent orphaned records and referential anomalies
-- VIP customer classification query filters non-seasonal flowers only, 
-  demonstrating controlled data access patterns
-- View-based access (loyalroselovers) demonstrates the principle of 
-  least privilege at the query level
+Enter your MariaDB password when prompted. `schema.sql` creates the `FlowerShopBlooms` database; `data.sql` selects that database and loads the sample rows.
 
-## Practice SQL With This Database
+To check that the tables were created, connect and list them:
 
-This is a good hands-on environment to practice SQL. The schema covers 
-real-world scenarios like inventory management, order tracking, and event 
-planning across 12 related tables. You can use it to practice:
+```bash
+mysql -u root -p FlowerShopBlooms -e "SHOW TABLES;"
+```
 
-- Basic SELECT queries and filtering with WHERE
-- JOIN operations across multiple tables
-- Aggregate functions with GROUP BY and HAVING
-- Subqueries and EXISTS clauses
-- Views and index creation
-- ALTER TABLE and UPDATE operations
-- Cascading deletes and referential integrity behavior
+## Running the SQL examples
 
-Clone the repo, run schema.sql to set up the database, load data.sql, 
-then start experimenting with queries.sql or write your own.
+**Use a disposable copy of the database before running `queries.sql`.** It contains schema and data changes, including `CREATE VIEW`, `DELETE`, `ALTER TABLE`, `UPDATE`, and `CREATE INDEX`. It is not a read-only query file, and parts of it are not designed to be run repeatedly without resetting the database.
+
+The script can be run with:
+
+```bash
+mysql -u root -p < queries.sql
+```
+
+Review the script first and run only the statements you intend to use. To start over, remove the sample database and repeat setup. **This permanently deletes the database and all its data:**
+
+```bash
+mysql -u root -p -e "DROP DATABASE FlowerShopBlooms;"
+mysql -u root -p < schema.sql
+mysql -u root -p < data.sql
+```
+
+## Design notes
+
+The ER diagram shows flowers connected to suppliers and categories, with order line items linking flowers to customer orders. `YEARROUND` and `SEASONAL` store subtype-specific details for flowers. The associative tables represent relationships where either side can be related to multiple records.
+
+## Limitations
+
+- The repository contains SQL scripts and sample data, not an application or API.
+- The sample data is for demonstration and should not be treated as real customer information.
+- `queries.sql` mixes reporting examples with database mutations; it should be split into read-only reports and separate exercises in a future cleanup.
+- The project does not include automated tests or a documented production deployment process.
+
+## License
+
+MIT. See [`LICENSE`](LICENSE).
